@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>교사 주도성으로 설계하는 AI 디지털 수업</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#5B4FE9;
+  --indigo-deep:#3F35B8;
+  --indigo-soft:#EEECFD;
+  --teal:#0FA8A0;
+  --teal-soft:#E4F7F5;
+  --ink:#23233B;
+  --gray:#6B6B85;
+  --line:#E4E4EF;
+  --bg:#F6F6FB;
+  --card:#FFFFFF;
+  --warm:#FF8A5C;
+  --cool:#5CA8FF;
+  --danger:#E05C7A;
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16px;
+}
+button{font-family:inherit;cursor:pointer;}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink);}
+textarea{resize:vertical;}
+
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px;}
+
+/* ---------- 시작 화면 ---------- */
+.intro{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:linear-gradient(160deg,#4A3FD6 0%,#5B4FE9 45%,#0FA8A0 130%);
+}
+.intro-card{
+  background:#fff;border-radius:24px;max-width:480px;width:100%;
+  padding:40px 28px;box-shadow:0 24px 60px rgba(30,20,90,.35);
+}
+.intro-eyebrow{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;
+  color:var(--teal);background:var(--teal-soft);padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.intro-title{font-size:26px;font-weight:900;line-height:1.35;letter-spacing:-.02em;}
+.intro-title em{font-style:normal;color:var(--indigo);}
+.intro-sub{color:var(--gray);font-size:14px;margin:12px 0 26px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;}
+.field input[type=text]{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:#FAFAFF;
+  transition:border-color .15s;
+}
+.field input[type=text]:focus,textarea:focus{outline:none;border-color:var(--indigo);background:#fff;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:12px;font-weight:700;font-size:16px;
+  padding:14px 22px;transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(91,79,233,.35);}
+.btn-primary:hover{background:var(--indigo-deep);}
+.btn-ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo);}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,168,160,.3);}
+.btn-block{width:100%;}
+.intro-note{font-size:12px;color:var(--gray);margin-top:14px;text-align:center;}
+
+/* ---------- 상단바 & 진행 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.topbar-title{font-size:14px;font-weight:900;letter-spacing:-.01em;}
+.topbar-title span{color:var(--indigo);}
+.topbar-user{font-size:12px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;}
+.progress-track{height:5px;background:var(--indigo-soft);}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--teal));transition:width .35s ease;}
+
+/* ---------- 단계 카드 ---------- */
+.step-head{display:flex;align-items:center;gap:10px;margin:26px 0 6px;}
+.step-num{
+  flex:none;width:38px;height:38px;border-radius:12px;background:var(--indigo);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;
+}
+.step-title{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.35;}
+.step-desc{color:var(--gray);font-size:14px;margin:6px 0 18px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(35,35,80,.04);
+}
+.card h4{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--indigo-deep);}
+.hint{font-size:13px;color:var(--gray);margin-top:6px;}
+textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+  background:#FAFAFF;min-height:80px;line-height:1.6;
+}
+input.inline-text{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#FAFAFF;
+}
+input.inline-text:focus{outline:none;border-color:var(--indigo);background:#fff;}
+
+/* 선택 카드형 옵션 */
+.opt-grid{display:grid;gap:10px;}
+.opt{
+  border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;
+  display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:all .15s;
+}
+.opt:hover{border-color:#C7C2F5;}
+.opt.selected{border-color:var(--indigo);background:var(--indigo-soft);box-shadow:0 0 0 1px var(--indigo) inset;}
+.opt-emoji{font-size:24px;flex:none;line-height:1.3;}
+.opt-label{font-weight:700;font-size:15px;}
+.opt-quote{font-size:13px;color:var(--gray);margin-top:2px;}
+
+/* 온도 슬라이더 */
+.thermo-value{
+  text-align:center;font-size:38px;font-weight:900;margin:8px 0 4px;
+  background:linear-gradient(90deg,var(--cool),var(--warm));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+input[type=range]{
+  width:100%;height:10px;border-radius:999px;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(90deg,#5CA8FF,#B7A6F2,#FF8A5C);outline:none;margin:10px 0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;
+  border:3px solid var(--indigo);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--indigo);
+  box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:pointer;
+}
+.range-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--gray);}
+
+/* 체크리스트 */
+.check-list{display:grid;gap:8px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;transition:all .15s;font-size:14.5px;
+}
+.check-item:hover{border-color:#C7C2F5;}
+.check-item.checked{border-color:var(--teal);background:var(--teal-soft);}
+.check-box{
+  flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #C9C9DC;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:900;margin-top:1px;
+  transition:all .15s;
+}
+.check-item.checked .check-box{background:var(--teal);border-color:var(--teal);}
+.count-badge{
+  display:inline-block;background:var(--indigo);color:#fff;border-radius:999px;
+  font-size:13px;font-weight:700;padding:3px 12px;margin-bottom:10px;
+}
+.score-live{
+  margin-top:14px;padding:14px;border-radius:12px;background:var(--indigo-soft);
+  font-size:14px;text-align:center;font-weight:700;color:var(--indigo-deep);
+}
+
+/* 2열 입력 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.two-col{grid-template-columns:1fr;}}
+.col-head{
+  font-size:13.5px;font-weight:700;color:#fff;background:var(--indigo);
+  border-radius:10px;padding:8px 12px;margin-bottom:8px;text-align:center;
+}
+.col-head.teal{background:var(--teal);}
+.ex{font-size:12.5px;color:var(--gray);background:#F4F4FA;border-radius:8px;padding:8px 10px;margin-bottom:8px;}
+.stack{display:grid;gap:8px;}
+
+/* 선언문 */
+.pledge{
+  border:2px dashed var(--indigo);border-radius:16px;padding:22px 18px;background:var(--indigo-soft);
+  text-align:center;font-size:16px;line-height:2;
+}
+.pledge input{
+  border:none;border-bottom:2px solid var(--indigo);background:transparent;
+  font-size:16px;font-weight:700;text-align:center;width:min(100%,320px);padding:4px 6px;color:var(--indigo-deep);
+}
+.pledge input:focus{outline:none;}
+
+/* 링크 버튼 */
+.link-chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal);
+  border:1.5px solid var(--teal);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;
+  text-decoration:none;margin-top:8px;
+}
+
+/* 하단 내비 */
+.nav-row{display:flex;gap:10px;margin-top:22px;}
+.nav-row .btn{flex:1;}
+.save-toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.save-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 단계 점프 도트 */
+.dots{display:flex;gap:6px;justify-content:center;margin:18px 0 0;flex-wrap:wrap;}
+.dot{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;
+  font-size:12px;font-weight:700;color:var(--gray);
+}
+.dot.done{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);}
+.dot.now{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+
+/* ---------- 결과 화면 ---------- */
+.result-hero{
+  background:linear-gradient(150deg,var(--indigo) 0%,var(--indigo-deep) 60%,#0E8C86 140%);
+  border-radius:20px;color:#fff;padding:28px 22px;margin:24px 0 18px;
+}
+.result-hero .rh-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;opacity:.85;}
+.result-hero h2{font-size:23px;font-weight:900;margin:6px 0 4px;letter-spacing:-.02em;}
+.result-hero p{font-size:14px;opacity:.9;}
+.insight-card{border-left:5px solid var(--indigo);}
+.insight-card.teal-line{border-left-color:var(--teal);}
+.insight-card.warm-line{border-left-color:var(--warm);}
+.insight-card h4{display:flex;align-items:center;gap:8px;font-size:16px;}
+.insight-card p,.insight-card li{font-size:14.5px;color:#3B3B55;}
+.insight-card ul{padding-left:20px;margin-top:6px;}
+.big-score{display:flex;align-items:baseline;gap:8px;margin:6px 0;}
+.big-score b{font-size:44px;font-weight:900;color:var(--indigo);line-height:1;}
+.big-score span{font-size:15px;color:var(--gray);}
+.badge-band{
+  display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;
+  padding:4px 14px;border-radius:999px;margin-top:4px;
+}
+.bar-wrap{background:var(--indigo-soft);border-radius:999px;height:14px;overflow:hidden;margin:10px 0 4px;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--teal));border-radius:999px;transition:width .8s ease;}
+.tag{
+  display:inline-block;background:#F0EFFC;color:var(--indigo-deep);font-size:13px;font-weight:700;
+  border-radius:999px;padding:4px 12px;margin:3px 4px 3px 0;
+}
+.summary-quote{
+  background:var(--teal-soft);border-radius:14px;padding:16px 18px;font-size:15px;font-weight:700;
+  color:#0B6B66;line-height:1.7;
+}
+
+/* ---------- 인쇄 리포트 ---------- */
+.report{display:none;}
+.report h1{font-size:22px;text-align:center;margin-bottom:4px;}
+.report .r-sub{text-align:center;font-size:13px;color:#555;margin-bottom:16px;}
+.report table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12.5px;}
+.report th,.report td{border:1px solid #BBB;padding:7px 9px;text-align:left;vertical-align:top;}
+.report th{background:#EEECFD;font-weight:700;width:32%;}
+.report .r-section{
+  font-size:14px;font-weight:900;color:#3F35B8;border-left:4px solid #5B4FE9;
+  padding-left:8px;margin:18px 0 6px;
+}
+.report .r-insight{background:#F4F4FB;border:1px solid #D8D6F0;border-radius:6px;padding:10px 12px;font-size:12.5px;margin-bottom:8px;}
+.report .r-head-box{border:2px solid #5B4FE9;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;margin-bottom:14px;}
+
+/* ---------- 인쇄 미리보기 오버레이 ---------- */
+#print-preview{display:none;position:fixed;inset:0;background:#EDEDF4;overflow-y:auto;z-index:100;}
+#print-preview.pp-open{display:block;}
+.pp-toolbar{
+  position:sticky;top:0;z-index:5;background:var(--ink);padding:12px 16px;
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+.pp-toolbar button{
+  border:none;border-radius:10px;font-weight:700;font-size:14px;padding:11px 18px;
+}
+.pp-print{background:var(--teal);color:#fff;}
+.pp-down{background:var(--indigo);color:#fff;}
+.pp-close{background:#fff;color:var(--ink);}
+.pp-sheet{
+  background:#fff;max-width:800px;margin:20px auto 60px;padding:28px 26px;
+  border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.15);
+}
+#print-preview.pp-open .report{display:block;}
+
+@media print{
+  body{background:#fff;}
+  .topbar,.progress-track,.app-screen,.save-toast,.no-print,.dots,.pp-toolbar{display:none !important;}
+  #screen-app,#screen-intro{display:none !important;}
+  #print-preview{display:block !important;position:static;background:#fff;overflow:visible;}
+  .pp-sheet{max-width:100%;margin:0;padding:0;border-radius:0;box-shadow:none;}
+  .report{display:block !important;padding:0;}
+  .wrap{max-width:100%;padding:0;}
+  @page{margin:14mm;}
+  .report .r-section{page-break-after:avoid;}
+  .report table{page-break-inside:auto;}
+  .report tr{page-break-inside:avoid;}
+}
+
+@media(max-width:480px){
+  .step-title{font-size:18px;}
+  .intro-title{font-size:22px;}
+  .card{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 시작 화면 ================= -->
+<div id="screen-intro" class="intro">
+  <div class="intro-card">
+    <span class="intro-eyebrow">2026 인공지능 활용 선도교사</span>
+    <h1 class="intro-title">교사 주도성으로 설계하는<br><em>AI 디지털 수업</em></h1>
+    <p class="intro-sub">9단계 활동을 차례로 완성하면, 마지막에 나만의 성장 분석 리포트가 만들어집니다. 완성된 리포트는 바로 인쇄할 수 있어요.</p>
+    <div class="field">
+      <label for="in-school">학교명</label>
+      <input type="text" id="in-school" placeholder="예) 율정중학교" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="in-name">이름</label>
+      <input type="text" id="in-name" placeholder="예) 홍길동" autocomplete="off">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="startApp()">활동 시작하기 →</button>
+  </div>
+</div>
+
+<!-- ================= 활동 화면 ================= -->
+<div id="screen-app" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">교사 주도성 <span>AI 디지털 수업</span></div>
+      <div class="topbar-user" id="topbar-user"></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="app-screen" id="step-container"></div>
+    <div class="dots no-print" id="dots"></div>
+  </div>
+</div>
+
+<!-- ================= 인쇄 미리보기 ================= -->
+<div id="print-preview">
+  <div class="pp-toolbar no-print">
+    <button class="pp-close" onclick="closePreview()">✕ 닫기</button>
+    <button class="pp-print" onclick="doPrint()">🖨️ 인쇄</button>
+    <button class="pp-down" onclick="downloadReport()">📄 파일로 저장</button>
+  </div>
+  <div class="pp-sheet">
+    <div class="report wrap" id="report"></div>
+  </div>
+</div>
+
+<div class="save-toast" id="toast">저장되었습니다 ✓</div>
+
+<script>
+/* ========================================================
+   상태
+======================================================== */
+const state = {
+  school:'', name:'',
+  step:0,
+  s1:{emotion:'', temp:50, reason:''},
+  s2:{ai1:'', ai2:'', t1:'', t2:''},
+  s3:{area:'', knowhow:'', effect:''},
+  s4:{checks:Array(10).fill(false)},
+  s5:{factors:[], change:''},
+  s6:{pledge:''},
+  s7:{need:['','',''], want:['','',''], goal:''},
+  s8:{period:'', plan:''},
+  s9:{area:'', action:''}
+};
+
+const S4_ITEMS = [
+  '나는 학생의 필요에 따라 수업을 재구성한다.',
+  '나는 수업과 평가에 대해 스스로 결정한다.',
+  '나는 새로운 수업 방법에 도전한다.',
+  '나는 AI를 수업의 협력자로 활용한다.',
+  '나는 학생의 의견을 수업에 반영한다.',
+  '나는 학생에게 선택권을 제공한다.',
+  '나는 동료 교사와 수업 이야기를 나눈다.',
+  '나는 학교의 변화에 적극 참여한다.',
+  '나는 교사로서의 교육 철학을 가지고 있다.',
+  '나는 교육의 본질과 교사의 역할을 성찰한다.'
+];
+const S5_ITEMS = [
+  '시간 부족','행정업무 증가','평가 및 생활기록부 작성 부담','AI·디지털 도구 활용 역량 부족',
+  '실패에 대한 두려움','새로운 변화에 대한 부담감','교육과정 재구성에 대한 부담',
+  '학생 생활지도 어려움','학생 참여 저하 및 무기력','동료 교사와 협력할 시간 부족'
+];
+const S6_EXAMPLES = [
+  '학생에게 선택권 1개 더 주기','AI 답변 검증 질문하기','수업 마무리 성찰 질문 넣기',
+  '학생 의견 수업에 반영하기','동료 교사와 수업 이야기 나누기','AI 도구 1개 시도하기','학생 이름을 부르며 칭찬하기'
+];
+const S9_PRINCIPLES = [
+  '목표와 계획을 스스로 세우기','학습 과정을 스스로 관리하기','필요한 자원을 효과적으로 활용하기',
+  '목표와 태도를 성찰하기','메타인지를 활용하기','긍정적인 학습 태도 형성하기','학습자 중심의 학습 환경 조성하기'
+];
+const TOTAL_STEPS = 10; // 1~9 활동 + 10 결과
+
+/* ========================================================
+   시작
+======================================================== */
+function startApp(){
+  const school = document.getElementById('in-school').value.trim();
+  const name = document.getElementById('in-name').value.trim();
+  if(!school || !name){ alert('학교명과 이름을 모두 입력해 주세요.'); return; }
+  state.school = school; state.name = name;
+  document.getElementById('screen-intro').style.display='none';
+  document.getElementById('screen-app').style.display='block';
+  document.getElementById('topbar-user').textContent = school+' · '+name+' 선생님';
+  state.step = 1;
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ========================================================
+   공통 렌더링
+======================================================== */
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function render(){
+  const c = document.getElementById('step-container');
+  const renderers = [null, step1, step2, step3, step4, step5, step6, step7, step8, step9, stepResult];
+  c.innerHTML = renderers[state.step]();
+  afterRender();
+  updateProgress();
+  renderDots();
+}
+
+function updateProgress(){
+  const pct = Math.min(100, Math.round((state.step-1)/(TOTAL_STEPS-1)*100));
+  document.getElementById('progress-fill').style.width = pct+'%';
+}
+
+function renderDots(){
+  const d = document.getElementById('dots');
+  let html='';
+  for(let i=1;i<=9;i++){
+    const cls = i===state.step ? 'now' : (i<state.step ? 'done' : '');
+    html += `<button class="dot ${cls}" onclick="jumpTo(${i})">${i}</button>`;
+  }
+  const rc = state.step===10 ? 'now' : '';
+  html += `<button class="dot ${rc}" onclick="jumpTo(10)" title="결과">★</button>`;
+  d.innerHTML = html;
+}
+
+function jumpTo(n){ saveCurrent(true); state.step=n; render(); window.scrollTo(0,0); }
+function goNext(){ saveCurrent(); state.step=Math.min(TOTAL_STEPS,state.step+1); render(); window.scrollTo(0,0); }
+function goPrev(){ saveCurrent(true); state.step=Math.max(1,state.step-1); render(); window.scrollTo(0,0); }
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg||'저장되었습니다 ✓';
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm=setTimeout(()=>t.classList.remove('show'),1400);
+}
+
+function navRow(saveLabel){
+  return `<div class="nav-row no-print">
+    ${state.step>1?'<button class="btn btn-ghost" onclick="goPrev()">← 이전</button>':''}
+    <button class="btn btn-primary" onclick="goNext()">${saveLabel||'저장하고 다음 →'}</button>
+  </div>`;
+}
+
+function head(num, title, desc){
+  return `<div class="step-head"><div class="step-num">${num}</div><div class="step-title">${title}</div></div>
+  <p class="step-desc">${desc}</p>`;
+}
+
+/* ========================================================
+   저장 (현재 단계 입력값 → state)
+======================================================== */
+function saveCurrent(silent){
+  const g = id => document.getElementById(id);
+  switch(state.step){
+    case 1:
+      state.s1.reason = g('s1-reason') ? g('s1-reason').value : state.s1.reason;
+      break;
+    case 2:
+      ['ai1','ai2','t1','t2'].forEach(k=>{ if(g('s2-'+k)) state.s2[k]=g('s2-'+k).value; });
+      break;
+    case 3:
+      if(g('s3-knowhow')) state.s3.knowhow=g('s3-knowhow').value;
+      if(g('s3-effect')) state.s3.effect=g('s3-effect').value;
+      break;
+    case 5:
+      if(g('s5-change')) state.s5.change=g('s5-change').value;
+      break;
+    case 6:
+      if(g('s6-pledge')) state.s6.pledge=g('s6-pledge').value;
+      break;
+    case 7:
+      for(let i=0;i<3;i++){
+        if(g('s7-need'+i)) state.s7.need[i]=g('s7-need'+i).value;
+        if(g('s7-want'+i)) state.s7.want[i]=g('s7-want'+i).value;
+      }
+      if(g('s7-goal')) state.s7.goal=g('s7-goal').value;
+      break;
+    case 8:
+      if(g('s8-period')) state.s8.period=g('s8-period').value;
+      if(g('s8-plan')) state.s8.plan=g('s8-plan').value;
+      break;
+    case 9:
+      if(g('s9-action')) state.s9.action=g('s9-action').value;
+      break;
+  }
+  if(!silent && state.step<=9) toast();
+}
+
+/* ========================================================
+   Step 1 — 감정 온도계
+======================================================== */
+function step1(){
+  const opts=[
+    {key:'hot', emoji:'🔥', label:'(뜨거움) 열정 / 기대', quote:'“새로운 도구가 우리 아이들을 어떻게 변화시킬지 설레요!”'},
+    {key:'warm', emoji:'🌤️', label:'(미지근) 평온 / 관망', quote:'“변화는 늘 있었죠. 필요한 것만 취사선택하면 됩니다.”'},
+    {key:'cold', emoji:'🧊', label:'(차가움) 두려움 / 피로', quote:'“또 새로운 걸 배워야 하나요? 기술이 나를 대체할까 걱정돼요.”'}
+  ];
+  return head(1,'AI 시대, 감정 온도계','디지털 대전환, AI 교육 도입 등 급변하는 교실 환경에 대해 지금 느끼는 솔직한 감정은 어디쯤인가요?')+
+  `<div class="card">
+    <h4>① 가장 가까운 감정을 선택하세요</h4>
+    <div class="opt-grid">
+      ${opts.map(o=>`
+      <div class="opt ${state.s1.emotion===o.key?'selected':''}" onclick="pickEmotion('${o.key}')">
+        <div class="opt-emoji">${o.emoji}</div>
+        <div><div class="opt-label">${o.label}</div><div class="opt-quote">${o.quote}</div></div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h4>② 나의 감정 온도는 몇 도인가요?</h4>
+    <div class="thermo-value"><span id="s1-temp-val">${state.s1.temp}</span>°C</div>
+    <input type="range" min="0" max="100" value="${state.s1.temp}" id="s1-temp"
+      oninput="state.s1.temp=+this.value;document.getElementById('s1-temp-val').textContent=this.value;">
+    <div class="range-ends"><span>0°C 차가움</span><span>100°C 뜨거움</span></div>
+  </div>
+  <div class="card">
+    <h4>③ 그렇게 느끼는 이유</h4>
+    <textarea id="s1-reason" placeholder="솔직한 이유를 짧게 적어주세요.">${esc(state.s1.reason)}</textarea>
+  </div>`+navRow();
+}
+function pickEmotion(k){ state.s1.emotion=k; saveCurrent(true); render(); }
+
+/* ========================================================
+   Step 2 — AI 영역 vs 교사 영역
+======================================================== */
+function step2(){
+  return head(2,'AI가 잘하는 영역 vs 교사만이 할 수 있는 영역','두 영역을 구분해 봅시다. 교집합 부분은 AI와 교사가 협력해야 할 영역입니다.')+
+  `<div class="card">
+    <div class="two-col">
+      <div>
+        <div class="col-head">🤖 AI의 영역 (지식·기능)</div>
+        <div class="ex">예시) 방대한 데이터 분석 · 맞춤형 문제 무한 생성</div>
+        <div class="stack">
+          <input class="inline-text" id="s2-ai1" placeholder="1." value="${esc(state.s2.ai1)}">
+          <input class="inline-text" id="s2-ai2" placeholder="2." value="${esc(state.s2.ai2)}">
+        </div>
+      </div>
+      <div>
+        <div class="col-head teal">🧑‍🏫 교사의 영역 (지혜·관계)</div>
+        <div class="ex">예시) 학생의 표정과 맥락 읽기 · 학습 동기 부여와 정서적 지지</div>
+        <div class="stack">
+          <input class="inline-text" id="s2-t1" placeholder="1." value="${esc(state.s2.t1)}">
+          <input class="inline-text" id="s2-t2" placeholder="2." value="${esc(state.s2.t2)}">
+        </div>
+      </div>
+    </div>
+  </div>`+navRow();
+}
+
+/* ========================================================
+   Step 3 — 학생 주도성 수업 설계 노하우
+======================================================== */
+function step3(){
+  const areas=['자기 목소리','선택의 경험','주인 의식'];
+  return head(3,'학생 주도성을 키우는 수업 설계하기','학생 주도성(자기 목소리, 선택의 경험, 주인 의식)을 기를 수 있는 수업 설계 노하우를 정리해 봅시다.')+
+  `<div class="card">
+    <h4>① 학생 주도성 영역 선택</h4>
+    <div class="opt-grid">
+      ${areas.map(a=>`<div class="opt ${state.s3.area===a?'selected':''}" onclick="state.s3.area='${a}';saveCurrent(true);render();">
+        <div class="opt-emoji">${a==='자기 목소리'?'🗣️':a==='선택의 경험'?'✅':'🔑'}</div>
+        <div class="opt-label">${a}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h4>② 수업 설계 노하우</h4>
+    <textarea id="s3-knowhow" placeholder="예) 마찰력 실험 시 학생들이 직접 검증하고 싶은 실생활 소재를 선택하게 하여 실험을 설계·수행하도록 함">${esc(state.s3.knowhow)}</textarea>
+  </div>
+  <div class="card">
+    <h4>③ 효과</h4>
+    <textarea id="s3-effect" placeholder="예) 직접 선택하여 수업 몰입도가 높았으며, 다양한 소재 발표 시 집중도가 높았음">${esc(state.s3.effect)}</textarea>
+    <a class="link-chip no-print" href="https://tinyurl.com/2bpa2cfx" target="_blank" rel="noopener">📌 패들렛에도 공유하기 →</a>
+  </div>`+navRow();
+}
+
+/* ========================================================
+   Step 4 — 교사 주도성 온도계 (자가진단)
+======================================================== */
+function bandOf(n){
+  if(n<=3) return {label:'주도성 회복이 필요한 단계', tip:'작은 것 하나부터 스스로 결정해 보는 경험이 회복의 출발점입니다.'};
+  if(n<=6) return {label:'성장 중인 단계', tip:'이미 좋은 시도들이 시작되었습니다. 실천의 빈도를 조금씩 늘려보세요.'};
+  if(n<=8) return {label:'주도적으로 실천하는 단계', tip:'실천이 안정적입니다. 이제 동료와 나누며 영향력을 넓힐 때입니다.'};
+  return {label:'변화를 이끄는 단계', tip:'학교와 동료의 변화를 이끄는 리더입니다. 사례를 확산해 주세요.'};
+}
+function s4Score(){ return state.s4.checks.filter(Boolean).length; }
+function step4(){
+  const score=s4Score(); const band=bandOf(score);
+  return head(4,'교사 주도성 온도계','현재 자신의 교사 주도성 수준을 스스로 점검하고 성찰하기 위한 자가 진단입니다. 해당하는 항목에 체크하세요.')+
+  `<div class="card">
+    <span class="count-badge">체크 ${score} / 10</span>
+    <div class="check-list">
+      ${S4_ITEMS.map((t,i)=>`
+      <div class="check-item ${state.s4.checks[i]?'checked':''}" onclick="toggleS4(${i})">
+        <div class="check-box">${state.s4.checks[i]?'✓':''}</div><div>${t}</div>
+      </div>`).join('')}
+    </div>
+    <div class="score-live">현재 상태: <b>${band.label}</b></div>
+    <p class="hint">0~3개 회복 필요 · 4~6개 성장 중 · 7~8개 주도적 실천 · 9~10개 변화를 이끄는 단계</p>
+  </div>`+navRow();
+}
+function toggleS4(i){ state.s4.checks[i]=!state.s4.checks[i]; render(); }
+
+/* ========================================================
+   Step 5 — 방해 요인
+======================================================== */
+function step5(){
+  return head(5,'교사 주도성을 방해하는 요인','나의 교사 주도성을 가장 약하게 만드는 요인 <b>3가지</b>를 선택하고, 내가 스스로 바꿀 수 있는 것을 찾아봅시다.')+
+  `<div class="card">
+    <span class="count-badge">선택 ${state.s5.factors.length} / 3</span>
+    <div class="check-list">
+      ${S5_ITEMS.map(t=>`
+      <div class="check-item ${state.s5.factors.includes(t)?'checked':''}" onclick="toggleS5('${t}')">
+        <div class="check-box">${state.s5.factors.includes(t)?'✓':''}</div><div>${t}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h4>내가 스스로 바꿀 수 있는 것은 무엇인가요?</h4>
+    <textarea id="s5-change" placeholder="위에서 고른 요인 중, 내 힘으로 바꿀 수 있는 부분과 방법을 적어보세요.">${esc(state.s5.change)}</textarea>
+  </div>`+navRow();
+}
+function toggleS5(t){
+  const i=state.s5.factors.indexOf(t);
+  if(i>=0){ state.s5.factors.splice(i,1); }
+  else{
+    if(state.s5.factors.length>=3){ toast('최대 3가지까지 선택할 수 있어요'); return; }
+    state.s5.factors.push(t);
+  }
+  saveCurrent(true); render();
+}
+
+/* ========================================================
+   Step 6 — 1점 높이기 선언
+======================================================== */
+function step6(){
+  return head(6,'나의 교사 주도성 1점 높이기','교사 주도성을 한 단계 높이기 위해 이번 주 실천할 수 있는 작은 변화 1가지를 정해봅시다.')+
+  `<div class="card">
+    <h4>실천 선언 예시 (탭하면 아래에 입력됩니다)</h4>
+    <div class="check-list">
+      ${S6_EXAMPLES.map(t=>`
+      <div class="check-item ${state.s6.pledge===t?'checked':''}" onclick="pickPledge('${t}')">
+        <div class="check-box">${state.s6.pledge===t?'✓':''}</div><div>${t}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h4>교사 주도성 1점 높이기 선언</h4>
+    <div class="pledge">
+      나의 교사 주도성을 1점 높이기 위해<br>
+      <input type="text" id="s6-pledge" value="${esc(state.s6.pledge)}" placeholder="실천할 행동을 입력하세요"
+        oninput="state.s6.pledge=this.value;"><br>
+      을(를) 실천하겠습니다. — <b>${esc(state.name)}</b>
+    </div>
+  </div>`+navRow();
+}
+function pickPledge(t){ state.s6.pledge=t; render(); }
+
+/* ========================================================
+   Step 7 — 성장 스윗 스팟
+======================================================== */
+function step7(){
+  return head(7,'성장 스윗 스팟(Sweet Spot) 찾기','학생에게 필요한 것(Need)과 내가 하고 싶은 것(Want)이 만나는 교집합이 바로 성장의 우선순위입니다.')+
+  `<div class="card">
+    <div class="two-col">
+      <div>
+        <div class="col-head">🎯 [A] 학생의 필요 (Need)</div>
+        <div class="ex">예시) 우리반 기초학력 부진 해결</div>
+        <div class="stack">
+          ${[0,1,2].map(i=>`<input class="inline-text" id="s7-need${i}" placeholder="${i+1}." value="${esc(state.s7.need[i])}">`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="col-head teal">💛 [B] 나의 흥미 (Want)</div>
+        <div class="ex">예시) 게임 기반 학습, 생성형 AI</div>
+        <div class="stack">
+          ${[0,1,2].map(i=>`<input class="inline-text" id="s7-want${i}" placeholder="${i+1}." value="${esc(state.s7.want[i])}">`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h4>나의 최우선 성장 목표 (A와 B를 연결하여 작성)</h4>
+    <div class="ex">예시) “생성형 AI를 활용해(Want) 기초학력 부진 학생을 위한 맞춤형 문제(Need) 만들기”</div>
+    <textarea id="s7-goal" placeholder="Want와 Need를 하나의 문장으로 연결해 보세요.">${esc(state.s7.goal)}</textarea>
+  </div>`+navRow();
+}
+
+/* ========================================================
+   Step 8 — 연간 성장 로드맵
+======================================================== */
+function step8(){
+  const periods=['단기 · 1학기 (기초 다지기)','중기 · 2학기 (현장 적용)','장기 · 1년 후 (확산/심화)'];
+  return head(8,'연간 성장 로드맵 (Time-line)','앞에서 설정한 목표를 달성하기 위해, 지금 집중할 시기를 정하고 구체적 실행 계획을 세워봅시다.')+
+  `<div class="card">
+    <h4>① 시기 / 구분</h4>
+    <div class="opt-grid">
+      ${periods.map(p=>`<div class="opt ${state.s8.period===p?'selected':''}" onclick="state.s8.period='${p}';saveCurrent(true);render();">
+        <div class="opt-emoji">${p.startsWith('단기')?'🌱':p.startsWith('중기')?'🌿':'🌳'}</div>
+        <div class="opt-label">${p}</div>
+      </div>`).join('')}
+    </div>
+    <p class="hint">예시 실행 계획 — 단기: 관련 연수 1개 이수, 동료 수업 참관 / 중기: 배운 도구로 수업안 재구성, 학생 반응 데이터 모으기 / 장기: 수업 사례 나눔, 나만의 노하우 자료집 만들기</p>
+  </div>
+  <div class="card">
+    <h4>② 구체적 실행 계획 (Action Item)</h4>
+    <textarea id="s8-plan" placeholder="예) 1학기: AI 활용 수업 설계 연수 이수 → 수업안 1개 재구성 → 동료와 사례 나눔">${esc(state.s8.plan)}</textarea>
+  </div>`+navRow();
+}
+
+/* ========================================================
+   Step 9 — 학생 주도성 선언문
+======================================================== */
+function step9(){
+  return head(9,'학습자 주도성을 키우는 7가지 교수·학습 원리','학생 주도성을 높이기 위해 수업 설계 시 고려할 원리 1~2가지를 선택하고, 실천을 선언해 봅시다.')+
+  `<div class="card">
+    <h4>① 키우고 싶은 영역 선택 (1~2가지)</h4>
+    <div class="check-list">
+      ${S9_PRINCIPLES.map((t,i)=>`
+      <div class="check-item ${state.s9.area.split('|').includes(t)?'checked':''}" onclick="toggleS9('${t}')">
+        <div class="check-box">${state.s9.area.split('|').includes(t)?'✓':''}</div><div><b>${i+1}.</b> ${t}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h4>② 학생 주도성 1점 높이기 선언문</h4>
+    <div class="pledge">
+      학생 주도성 중 <b>${esc(state.s9.area.split('|').filter(Boolean).join(', ')||'(영역 선택)')}</b> 을(를) 키우기 위해<br>
+      <input type="text" id="s9-action" value="${esc(state.s9.action)}" placeholder="실천할 내용을 입력하세요"
+        oninput="state.s9.action=this.value;"><br>
+      을(를) 실천하겠습니다. — <b>${esc(state.name)}</b>
+    </div>
+  </div>`+navRow('저장하고 결과 보기 ★');
+}
+function toggleS9(t){
+  let arr=state.s9.area.split('|').filter(Boolean);
+  const i=arr.indexOf(t);
+  if(i>=0) arr.splice(i,1);
+  else{
+    if(arr.length>=2){ toast('최대 2가지까지 선택할 수 있어요'); return; }
+    arr.push(t);
+  }
+  saveCurrent(true);
+  state.s9.area=arr.join('|');
+  render();
+}
+
+/* ========================================================
+   분석 로직
+======================================================== */
+function analyze(){
+  const score=s4Score(); const band=bandOf(score);
+  const emo = state.s1.emotion;
+  const emoMap={
+    hot:{type:'열정·기대형', msg:'변화를 기회로 받아들이는 에너지가 큰 자산입니다. 그 열정이 지치지 않도록, 한 번에 하나씩 실천하며 성공 경험을 쌓아가세요.'},
+    warm:{type:'균형·관망형', msg:'변화를 차분히 선별하는 안목이 강점입니다. 검증된 도구 한 가지를 골라 깊이 있게 적용해 보면 관망이 확신으로 바뀝니다.'},
+    cold:{type:'신중·성찰형', msg:'두려움과 피로는 그만큼 교육을 진지하게 대하고 있다는 증거입니다. AI는 교사를 대체하는 것이 아니라, 교사만이 할 수 있는 일(관계·지혜)에 집중하도록 돕는 협력자입니다. 작은 성공 경험 하나면 충분합니다.'}
+  };
+  const emoInfo = emoMap[emo] || {type:'미응답', msg:'감정 온도계를 체크하면 더 정확한 분석이 가능합니다.'};
+
+  // 방해 요인 분류
+  const cats={
+    '환경·업무 요인':['시간 부족','행정업무 증가','평가 및 생활기록부 작성 부담','교육과정 재구성에 대한 부담','동료 교사와 협력할 시간 부족'],
+    '심리 요인':['실패에 대한 두려움','새로운 변화에 대한 부담감'],
+    '역량 요인':['AI·디지털 도구 활용 역량 부족'],
+    '학생 관련 요인':['학생 생활지도 어려움','학생 참여 저하 및 무기력']
+  };
+  const catCount={};
+  state.s5.factors.forEach(f=>{
+    for(const c in cats){ if(cats[c].includes(f)) catCount[c]=(catCount[c]||0)+1; }
+  });
+  let mainCat='', mainN=0;
+  for(const c in catCount){ if(catCount[c]>mainN){ mainCat=c; mainN=catCount[c]; } }
+  const catAdvice={
+    '환경·업무 요인':'환경 요인은 혼자 다 바꾸기 어렵습니다. 그래서 “내가 통제할 수 있는 것”에 집중하는 전략이 유효합니다. AI 도구로 반복 업무(문항 생성, 자료 정리)를 줄여 수업 설계 시간을 확보하는 것부터 시작해 보세요.',
+    '심리 요인':'심리적 부담은 “완벽하게”가 아니라 “작게, 자주” 시도할 때 줄어듭니다. 실패해도 되는 저부담 수업 장면 하나에서 먼저 실험해 보세요.',
+    '역량 요인':'역량은 연수와 실습으로 가장 빠르게 채워지는 요인입니다. 이번에 세운 로드맵의 단기 계획(연수 이수)과 직접 연결하면 좋습니다.',
+    '학생 관련 요인':'학생 참여·무기력 문제는 오히려 학생 주도성 전략(선택권, 자기 목소리)이 가장 강력한 해법입니다. 9단계에서 선언한 실천과 연결해 보세요.'
+  };
+
+  // 미체크 항목 → 성장 포인트
+  const unchecked = S4_ITEMS.filter((_,i)=>!state.s4.checks[i]).slice(0,3);
+
+  return {score, band, emoInfo, mainCat, catAdvice: mainCat?catAdvice[mainCat]:'', unchecked};
+}
+
+/* ========================================================
+   Step 10 — 결과 & 인사이트
+======================================================== */
+function stepResult(){
+  const a=analyze();
+  const today=new Date();
+  const dateStr=`${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`;
+  buildReport(a, dateStr);
+
+  return `
+  <div class="result-hero">
+    <div class="rh-eyebrow">MY GROWTH REPORT</div>
+    <h2>${esc(state.name)} 선생님의 성장 분석 리포트</h2>
+    <p>${esc(state.school)} · ${dateStr}</p>
+  </div>
+
+  <div class="card insight-card">
+    <h4>🌡️ 나의 현재 위치</h4>
+    <p>AI 시대에 대한 감정 유형은 <b>${a.emoInfo.type}</b> (감정 온도 <b>${state.s1.temp}°C</b>)입니다.</p>
+    <p style="margin-top:6px;">${a.emoInfo.msg}</p>
+  </div>
+
+  <div class="card insight-card teal-line">
+    <h4>📊 교사 주도성 진단</h4>
+    <div class="big-score"><b>${a.score}</b><span>/ 10점</span></div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${a.score*10}%"></div></div>
+    <span class="badge-band">${a.band.label}</span>
+    <p style="margin-top:10px;">${a.band.tip}</p>
+    ${a.unchecked.length?`<p style="margin-top:10px;"><b>다음 성장 포인트</b> — 아직 체크하지 못한 항목이 곧 성장의 기회입니다.</p>
+    <ul>${a.unchecked.map(u=>`<li>${u}</li>`).join('')}</ul>`:`<p style="margin-top:10px;">10개 항목을 모두 실천하고 계십니다. 이제 동료들에게 확산할 차례입니다! 🎉</p>`}
+  </div>
+
+  <div class="card insight-card warm-line">
+    <h4>🧗 방해 요인과 돌파 전략</h4>
+    ${state.s5.factors.length?`
+      <p>선택한 방해 요인: ${state.s5.factors.map(f=>`<span class="tag">${f}</span>`).join('')}</p>
+      ${a.mainCat?`<p style="margin-top:8px;">가장 큰 비중을 차지하는 것은 <b>${a.mainCat}</b>입니다. ${a.catAdvice}</p>`:''}
+      ${state.s5.change?`<p style="margin-top:8px;"><b>선생님이 스스로 바꾸기로 한 것:</b> ${esc(state.s5.change)}</p>`:''}
+    `:'<p>방해 요인이 선택되지 않았습니다. 5단계에서 선택하면 맞춤 전략이 제공됩니다.</p>'}
+  </div>
+
+  <div class="card insight-card">
+    <h4>🧭 성장 방향 종합</h4>
+    ${state.s7.goal?`<p><b>최우선 성장 목표:</b> ${esc(state.s7.goal)}</p>`:''}
+    ${state.s8.period?`<p style="margin-top:6px;"><b>집중 시기:</b> ${esc(state.s8.period)}${state.s8.plan?` — ${esc(state.s8.plan)}`:''}</p>`:''}
+    ${state.s6.pledge?`<p style="margin-top:6px;"><b>교사 주도성 실천 선언:</b> “${esc(state.s6.pledge)}”</p>`:''}
+    ${state.s9.action?`<p style="margin-top:6px;"><b>학생 주도성 실천 선언:</b> ${state.s9.area?`[${esc(state.s9.area.split('|').join(', '))}] `:''}“${esc(state.s9.action)}”</p>`:''}
+    <div class="summary-quote" style="margin-top:14px;">
+      ${esc(state.name)} 선생님은 지금 <b>${a.band.label}</b>에 있습니다.
+      ${state.s6.pledge?`이번 주 “${esc(state.s6.pledge)}”라는 작은 실천이`:'이번 주의 작은 실천이'}
+      ${state.s7.goal?`“${esc(state.s7.goal)}”라는 목표로 이어지는 첫걸음입니다.`:'큰 변화의 첫걸음입니다.'}
+      AI는 교사를 대체하지 못합니다. 교사의 지혜와 관계 위에서, AI는 가장 좋은 협력자가 됩니다. 🌱
+    </div>
+  </div>
+
+  <div class="nav-row no-print">
+    <button class="btn btn-ghost" onclick="goPrev()">← 수정하기</button>
+    <button class="btn btn-teal" onclick="printReport()">🖨️ 리포트 인쇄하기</button>
+  </div>
+  <div class="nav-row no-print" style="margin-top:10px;">
+    <button class="btn btn-ghost" onclick="downloadReport()">📄 리포트 파일로 저장 (HTML)</button>
+  </div>
+  <p class="hint no-print" style="text-align:center;margin-top:10px;">‘리포트 인쇄하기’를 누르면 인쇄 미리보기 화면이 열립니다. 미리보기 환경에서 인쇄 창이 뜨지 않으면, 이 HTML 파일을 다운로드해 브라우저에서 직접 열면 인쇄가 정상 작동합니다.</p>`;
+}
+
+/* ========================================================
+   인쇄용 리포트 생성
+======================================================== */
+function buildReport(a, dateStr){
+  const emoLabel={hot:'🔥 뜨거움 (열정/기대)',warm:'🌤️ 미지근 (평온/관망)',cold:'🧊 차가움 (두려움/피로)'}[state.s1.emotion]||'-';
+  const li = arr => arr.filter(Boolean).map((v,i)=>`${i+1}. ${esc(v)}`).join('<br>')||'-';
+  const r=document.getElementById('report');
+  r.innerHTML=`
+  <h1>교사 주도성으로 설계하는 AI 디지털 수업</h1>
+  <div class="r-sub">2026 인공지능 활용 선도교사 · 활동 결과 리포트</div>
+  <div class="r-head-box">
+    <span><b>학교명</b> ${esc(state.school)}</span>
+    <span><b>이름</b> ${esc(state.name)}</span>
+    <span><b>작성일</b> ${dateStr}</span>
+  </div>
+
+  <div class="r-section">1. AI 시대, 감정 온도계</div>
+  <table>
+    <tr><th>감정 유형</th><td>${emoLabel}</td></tr>
+    <tr><th>나의 감정 온도</th><td>${state.s1.temp}°C</td></tr>
+    <tr><th>그렇게 느끼는 이유</th><td>${esc(state.s1.reason)||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">2. AI가 잘하는 영역 vs 교사만이 할 수 있는 영역</div>
+  <table>
+    <tr><th>AI의 영역 (지식/기능)</th><td>${li([state.s2.ai1,state.s2.ai2])}</td></tr>
+    <tr><th>교사의 영역 (지혜/관계)</th><td>${li([state.s2.t1,state.s2.t2])}</td></tr>
+  </table>
+
+  <div class="r-section">3. 학생 주도성을 키우는 수업 설계</div>
+  <table>
+    <tr><th>학생 주도성 영역</th><td>${esc(state.s3.area)||'-'}</td></tr>
+    <tr><th>수업 설계 노하우</th><td>${esc(state.s3.knowhow)||'-'}</td></tr>
+    <tr><th>효과</th><td>${esc(state.s3.effect)||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">4. 교사 주도성 온도계 (자가진단)</div>
+  <table>
+    <tr><th>점수</th><td><b>${a.score} / 10</b> — ${a.band.label}</td></tr>
+    <tr><th>체크한 항목</th><td>${S4_ITEMS.filter((_,i)=>state.s4.checks[i]).map(t=>'✔ '+t).join('<br>')||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">5. 교사 주도성 방해 요인</div>
+  <table>
+    <tr><th>선택한 요인 (3가지)</th><td>${state.s5.factors.map(f=>'• '+esc(f)).join('<br>')||'-'}</td></tr>
+    <tr><th>내가 바꿀 수 있는 것</th><td>${esc(state.s5.change)||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">6. 교사 주도성 1점 높이기 선언</div>
+  <table><tr><th>실천 선언</th><td>나의 교사 주도성을 1점 높이기 위해 <b>“${esc(state.s6.pledge)||'-'}”</b> 을(를) 실천하겠습니다.</td></tr></table>
+
+  <div class="r-section">7. 성장 스윗 스팟 (Sweet Spot)</div>
+  <table>
+    <tr><th>[A] 학생의 필요 (Need)</th><td>${li(state.s7.need)}</td></tr>
+    <tr><th>[B] 나의 흥미 (Want)</th><td>${li(state.s7.want)}</td></tr>
+    <tr><th>최우선 성장 목표</th><td>${esc(state.s7.goal)||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">8. 연간 성장 로드맵</div>
+  <table>
+    <tr><th>시기 / 구분</th><td>${esc(state.s8.period)||'-'}</td></tr>
+    <tr><th>구체적 실행 계획</th><td>${esc(state.s8.plan)||'-'}</td></tr>
+  </table>
+
+  <div class="r-section">9. 학생 주도성 1점 높이기 선언문</div>
+  <table>
+    <tr><th>키우고 싶은 영역</th><td>${esc(state.s9.area.split('|').join(', '))||'-'}</td></tr>
+    <tr><th>실천 선언</th><td>학생 주도성을 키우기 위해 <b>“${esc(state.s9.action)||'-'}”</b> 을(를) 실천하겠습니다.</td></tr>
+  </table>
+
+  <div class="r-section">★ 종합 인사이트</div>
+  <div class="r-insight"><b>나의 현재 위치</b> — 감정 유형: ${a.emoInfo.type} (${state.s1.temp}°C). ${a.emoInfo.msg}</div>
+  <div class="r-insight"><b>주도성 진단</b> — ${a.score}/10점, ${a.band.label}. ${a.band.tip}
+  ${a.unchecked.length?'<br><b>다음 성장 포인트:</b> '+a.unchecked.join(' / '):''}</div>
+  ${a.mainCat?`<div class="r-insight"><b>돌파 전략</b> — 주된 방해 요인은 ${a.mainCat}. ${a.catAdvice}</div>`:''}
+  <div class="r-insight"><b>한 줄 요약</b> — ${esc(state.name)} 선생님은 「${a.band.label}」에 있으며,
+  ${state.s6.pledge?`“${esc(state.s6.pledge)}”의 실천을 통해`:'작은 실천을 통해'}
+  ${state.s7.goal?`“${esc(state.s7.goal)}”를 향해 나아갑니다.`:'성장을 향해 나아갑니다.'}</div>
+
+  <div class="r-sub" style="margin-top:18px;">출처: 교원 AI 디지털 교육 역량체계, 교육부(2026)</div>`;
+}
+
+/* ========================================================
+   인쇄 / 저장 (환경에 따라 3단계 대비)
+======================================================== */
+const REPORT_CSS = `
+  body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#23233B;line-height:1.6;
+    max-width:860px;margin:0 auto;padding:24px;}
+  h1{font-size:22px;text-align:center;margin:0 0 4px;}
+  .r-sub{text-align:center;font-size:13px;color:#555;margin-bottom:16px;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12.5px;}
+  th,td{border:1px solid #BBB;padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:#EEECFD;font-weight:700;width:32%;}
+  .r-section{font-size:14px;font-weight:900;color:#3F35B8;border-left:4px solid #5B4FE9;padding-left:8px;margin:18px 0 6px;}
+  .r-insight{background:#F4F4FB;border:1px solid #D8D6F0;border-radius:6px;padding:10px 12px;font-size:12.5px;margin-bottom:8px;}
+  .r-head-box{border:2px solid #5B4FE9;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;margin-bottom:14px;}
+  .print-bar{text-align:center;margin:0 0 18px;}
+  .print-bar button{font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:#0FA8A0;border:none;border-radius:10px;padding:12px 26px;cursor:pointer;}
+  @media print{.print-bar{display:none;} @page{margin:14mm;} .r-section{page-break-after:avoid;} tr{page-break-inside:avoid;}}
+`;
+
+function reportDocHTML(withButton){
+  const inner = document.getElementById('report').innerHTML;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성장 리포트 - ${esc(state.name)}</title>
+<style>${REPORT_CSS}</style></head><body>
+${withButton?'<div class="print-bar"><button onclick="window.print()">🖨️ 이 리포트 인쇄하기</button></div>':''}
+${inner}
+</body></html>`;
+}
+
+function refreshReport(){
+  const a=analyze();
+  const today=new Date();
+  buildReport(a, `${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`);
+}
+
+function printReport(){
+  // 리포트 최신화 후, 앱 내부에 인쇄 미리보기 화면을 띄운다 (팝업 차단 영향 없음)
+  refreshReport();
+  document.getElementById('print-preview').classList.add('pp-open');
+  document.getElementById('print-preview').scrollTop=0;
+  // 실제 브라우저에서 열었을 때는 인쇄 대화상자를 바로 띄움
+  setTimeout(()=>{ try{ window.print(); }catch(e){} }, 450);
+}
+
+function doPrint(){
+  try{ window.print(); }
+  catch(e){ toast('이 환경에서는 인쇄가 차단되어 있어요. 파일로 저장해 주세요.'); }
+}
+
+function closePreview(){
+  document.getElementById('print-preview').classList.remove('pp-open');
+}
+
+function downloadReport(){
+  refreshReport();
+  try{
+    const blob=new Blob([reportDocHTML(true)],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=`성장리포트_${state.school}_${state.name}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    toast('리포트 파일이 저장되었습니다 ✓');
+  }catch(e){
+    toast('저장이 차단된 환경입니다. 파일을 브라우저에서 직접 열어 사용해 주세요.');
+  }
+}
+
+function afterRender(){}
+
+/* 엔터키로 시작 */
+document.getElementById('in-name').addEventListener('keydown',e=>{ if(e.key==='Enter') startApp(); });
+</script>
+</body>
+</html>
